@@ -105,12 +105,23 @@ header, .facts, .tools, #status, #error {
   max-width: var(--page);
 }
 
+/* The caption above the table is not worth its pixels: the game's name and
+   variant live in the menu's "Game details", the install names the app, and
+   the board is what the screen is for. The header stays in the markup —
+   the board's aria-labelledby points at the title, so a screen reader keeps
+   its label — but takes no visible room. The recipe is the .visually-hidden
+   one further down; stated here so the caption's retirement is one rule a
+   reader of the diff can see. */
 header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .6rem;
-  padding: 0 .25rem;
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 h1 {

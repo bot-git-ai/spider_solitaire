@@ -96,3 +96,12 @@ files from acquiring one game's vocabulary.
 ## Licence
 
 AGPL-3.0-only. See `LICENSE`.
+
+## Screens
+
+The caption is gone; the table takes the screen.
+
+<p align="center">
+  <img src="docs/screens-phone-before.png" width="200" alt="Portrait before: the name and variant spent a row above the table">
+  <img src="docs/screens-phone-after.png" width="200" alt="Portrait after: the board starts at the top">
+</p>
