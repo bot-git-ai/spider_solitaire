@@ -105,6 +105,33 @@ header, .facts, .tools, #status, #error {
   max-width: var(--page);
 }
 
+/* The stage and the side around the board are the page's own wrappers, and in
+   portrait they are not there at all: `display: contents` makes their children
+   direct flex items of the page, so the facts sit above the table and the tools
+   below it exactly as they always have. Landscape's short-wide query gives both
+   real boxes again, with the side as the panel beside the board. */
+.stage,
+.side {
+  display: contents;
+}
+
+/* The facts read above the table, and the live line below the tools, which is
+   the order the page has always had in portrait. The markup groups them with
+   the board inside the stage's side so landscape can make them one panel; these
+   two declarations put them back in portrait's single column, where an `order`
+   number is all the arrangement there is. */
+.facts {
+  order: -1;
+}
+
+.tools {
+  order: 1;
+}
+
+#status {
+  order: 2;
+}
+
 /* The caption above the table is not worth its pixels: the game's name and
    variant live in the menu's "Game details", the install names the app, and
    the board is what the screen is for. The header stays in the markup —
@@ -818,6 +845,90 @@ h1 {
   .facts { gap: .8rem; }
   .tools button, .menu-button { font-size: .76rem; }
   #status { font-size: .72rem; }
+}
+
+/* A short landscape screen — a phone on its side, a resized desktop window.
+ *
+ * The table is laid out from the height it is given, so a row of controls
+ * under it is not free: on a phone turned sideways the facts, the buttons and
+ * the line under them took a third of the screen, and ten columns of cards
+ * came out a third smaller than the same deal held upright. So in this shape
+ * the stage is a row: the board keeps the whole height, and the facts, the
+ * live line and the controls stand in a panel beside it, where a thumb already
+ * is. Nothing is folded away and every target keeps its 44px.
+ *
+ * The side is the same surface in both places: in portrait its children take
+ * part in the page's column directly (`display: contents` above), and here it
+ * becomes a box of its own. The panel is as narrow as four buttons in two
+ * columns allow, because every pixel it takes comes out of the ten columns. */
+@media (min-width: 30rem) and (max-height: 34rem) {
+  .stage {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    max-width: calc(var(--page) + 7.5rem);
+    margin: 0 auto;
+    flex-direction: row;
+    align-items: stretch;
+    gap: .45rem;
+  }
+
+  .board-wrap {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .side {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: .35rem;
+    width: 7.5rem;
+    padding: .4rem;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: .6rem;
+    overflow: hidden;
+  }
+
+  #status {
+    order: 0;
+    width: 100%;
+    margin: 0;
+    text-align: left;
+    font-size: .7rem;
+  }
+
+  .facts {
+    order: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .05rem;
+    padding: 0;
+    font-size: .7rem;
+    width: 100%;
+  }
+
+  .tools {
+    order: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .3rem;
+    width: 100%;
+  }
+
+  /* `.menu-button` resets every property with `all: unset`, so its box is
+     content-box again and a 44px min-height would grow by its padding — one
+     row of the pad a button-height taller than the other. */
+  .tools button, .menu-button {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: .2rem .1rem;
+    font-size: .74rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

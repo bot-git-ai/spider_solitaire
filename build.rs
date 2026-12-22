@@ -71,11 +71,10 @@ const MANIFEST: Manifest = Manifest {
     // The launcher label is the app's name: one name in both fields. A short
     // name is only worth having when it still names the thing, and "PWA" says
     // nothing about what the app does — it would be the label under every icon
-    // this template makes.
-    // "Spider" fits under an icon; "Spider Solitaire" would be truncated on
-    // most launchers. The full name stays in `name`, which is what the install
-    // sheet and the app switcher show.
-    short_name: "Spider",
+    // this template makes. "Spider" alone reads as the animal or the tool; the
+    // launcher already truncates long labels, so the game's full name is the
+    // one worth showing.
+    short_name: "Spider Solitaire",
     background_color: "#0e1116",
 };
 

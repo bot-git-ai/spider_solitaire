@@ -798,6 +798,84 @@ fn build_output_is_ignored_and_the_javascript_template_is_gone() {
     }
 }
 
+/// The manifest's short name is the game's name, not a fragment of it.
+///
+/// "Spider" alone is the animal or the tool; a launcher truncates a long label
+/// on its own, so the full name is the one worth showing. The manifest is
+/// assembled in `build.rs` from constants, so this reads those — the built
+/// copy is gitignored.
+#[test]
+fn the_manifest_short_name_is_the_full_game_name() {
+    let build = read("build.rs");
+    assert!(
+        build.contains("name: \"Spider Solitaire\""),
+        "the manifest name is the game's name"
+    );
+    assert!(
+        build.contains("short_name: \"Spider Solitaire\""),
+        "the short name is the game's name too — \"Spider\" alone is not the game"
+    );
+    assert!(
+        !build.contains("short_name: \"Spider\""),
+        "the short name must not be the bare word \"Spider\""
+    );
+}
+
+/// The landscape layout keeps the controls beside the board, not under it.
+///
+/// A short wide screen is height-starved, and a row of tools under the table
+/// takes the height the ten columns need: on a phone turned sideways it cost a
+/// third of the card size. The stage turns into a row and the side becomes a
+/// panel, the way Backgammon does it — this pins that the shape is there and
+/// that it is keyed to a short wide window, not to a width alone.
+#[test]
+fn a_short_landscape_window_puts_the_controls_beside_the_board() {
+    let css = strip_css_comments(&style());
+    let (before, landscape) = css
+        .rsplit_once("@media (min-width: 30rem) and (max-height: 34rem)")
+        .expect("the short-landscape query is in the stylesheet");
+    assert!(
+        landscape.contains(".stage") && landscape.contains("flex-direction: row"),
+        "the stage must become a row in a short landscape window"
+    );
+    assert!(
+        landscape.contains(".side") && landscape.contains("display: flex"),
+        "the side must be a real panel in a short landscape window, not display: contents"
+    );
+    assert!(
+        landscape.contains(".tools") && landscape.contains("grid-template-columns"),
+        "the controls must sit in the panel"
+    );
+    assert!(
+        landscape.contains("min-height: 44px"),
+        "the panel's buttons keep a 44px target"
+    );
+    // Portrait — and anything tall — is untouched: the wrappers are transparent
+    // to the single column, so the facts stay above the board and the tools
+    // below it in the order the page has always had.
+    assert!(
+        before.contains(".stage,\n.side {\n  display: contents;"),
+        "portrait must not gain layout boxes from the landscape panel"
+    );
+    let html = shell();
+    assert!(
+        html.contains("<div class=\"stage\">") && html.contains("<div class=\"side\">"),
+        "the shell must carry the stage and side wrappers the stylesheet targets"
+    );
+    // The HTML's side holds the three things the panel arranges: the live line,
+    // the facts and the tools — and the tools still carry the same buttons.
+    let side = html
+        .split_once("<div class=\"side\">")
+        .and_then(|(_, rest)| rest.split_once("<p id=\"help\""))
+        .map_or("", |(side, _)| side);
+    for needed in ["id=\"status\"", "class=\"facts\"", "class=\"tools\""] {
+        assert!(
+            side.contains(needed),
+            "the side wrapper must contain {needed}: {side}"
+        );
+    }
+}
+
 /// The stylesheet carries its share of the contract.
 #[test]
 fn the_stylesheet_respects_the_family_rules() {

@@ -113,6 +113,21 @@ count on the stock are drawn by this app's `decorate`, over a board that knows
 nothing about runs. They are anchored to the board's own layout — x from the
 columns, y from the top row — so they move with it at any size.
 
+**A short landscape window puts the controls in a panel beside the board.** Ten
+columns are laid out from the height the board is given, so a row of tools under
+it is not free: on a phone turned sideways the facts, the buttons and the live
+line took a third of the screen and the cards came out a third smaller than the
+same deal held upright. The stage and side wrappers around the table exist for
+that shape only — portrait leaves them `display: contents`, so the facts sit
+above the table and the tools below it exactly as before, and the short-wide
+query turns the stage into a row with a 7.5rem side panel holding the live line,
+the facts and a two-by-two pad. Every target keeps 44px; the panel is the same
+surface in the same palette as the table.
+
+**The manifest's short name is the full game name.** "Spider" alone names the
+animal or the tool, not the game; a launcher truncates a long label itself, so
+the name under the icon says Spider Solitaire.
+
 ## What is on the board rather than in the header
 
 The completed-runs strip and the stock's deal count are drawn into the board,

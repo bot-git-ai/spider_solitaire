@@ -105,3 +105,11 @@ The caption is gone; the table takes the screen.
   <img src="docs/screens-phone-before.png" width="200" alt="Portrait before: the name and variant spent a row above the table">
   <img src="docs/screens-phone-after.png" width="200" alt="Portrait after: the board starts at the top">
 </p>
+
+Held sideways, the controls move to a panel beside the board, so the ten columns
+keep the height the buttons and the facts were taking.
+
+<p align="center">
+  <img src="docs/screens-landscape-before.png" width="420" alt="Landscape before: a row of buttons under the table cost a third of the card size">
+  <img src="docs/screens-landscape-after.png" width="420" alt="Landscape after: the facts and the buttons stand in a panel beside a larger board">
+</p>

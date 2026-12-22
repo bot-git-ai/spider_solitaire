@@ -29,51 +29,64 @@
   <span id="variant">two suits</span>
 </header>
 
-<!-- The three facts about this game. A clock that announced every second would
-     be unbearable with a screen reader, so these are plain text and #status
-     below is the one live region. The two facts that belong to the board — the
-     runs completed and the deals left in the stock — are drawn on the board
-     itself, beside the things they are about. -->
-<div class="facts">
-  <span class="fact"><span class="fact-label">Time</span> <strong id="clock">0:00</strong></span>
-  <span class="fact"><span class="fact-label">Moves</span> <strong id="moves">0</strong></span>
-  <span class="fact" id="score-fact"><span class="fact-label">Score</span> <strong id="score">500</strong></span>
-</div>
-
-<!-- The board. The stock, the runs completed and the ten columns are all
-     written into it by the app: nothing about a layout of this game is
-     meaningful in static markup when the deck is still being shuffled. -->
-<div class="board-wrap">
-  <div id="board" role="group" aria-labelledby="title" aria-describedby="help">
-    <div id="runs" class="runs" role="img" aria-label="no runs completed yet">
-      <span id="runs-label" class="runs-label">0 of 8</span>
-      <span id="run-0" class="run-pip"></span>
-      <span id="run-1" class="run-pip"></span>
-      <span id="run-2" class="run-pip"></span>
-      <span id="run-3" class="run-pip"></span>
-      <span id="run-4" class="run-pip"></span>
-      <span id="run-5" class="run-pip"></span>
-      <span id="run-6" class="run-pip"></span>
-      <span id="run-7" class="run-pip"></span>
+<!-- The stage owns everything under the caption. Portrait leaves it
+     transparent to the layout — the facts sit above the table and the tools
+     below it, as they always have. Landscape turns it into a row with a side
+     panel beside the board, so a short screen never spends its height on a row
+     of buttons (see the orientation query in the stylesheet). -->
+<div class="stage">
+  <!-- The board. The stock, the runs completed and the ten columns are all
+       written into it by the app: nothing about a layout of this game is
+       meaningful in static markup when the deck is still being shuffled. -->
+  <div class="board-wrap">
+    <div id="board" role="group" aria-labelledby="title" aria-describedby="help">
+      <div id="runs" class="runs" role="img" aria-label="no runs completed yet">
+        <span id="runs-label" class="runs-label">0 of 8</span>
+        <span id="run-0" class="run-pip"></span>
+        <span id="run-1" class="run-pip"></span>
+        <span id="run-2" class="run-pip"></span>
+        <span id="run-3" class="run-pip"></span>
+        <span id="run-4" class="run-pip"></span>
+        <span id="run-5" class="run-pip"></span>
+        <span id="run-6" class="run-pip"></span>
+        <span id="run-7" class="run-pip"></span>
+      </div>
+      <span id="deals" class="badge" aria-hidden="true">5</span>
     </div>
-    <span id="deals" class="badge" aria-hidden="true">5</span>
+  </div>
+
+  <!-- The side: the live line, the three facts and the tools. In landscape it
+       is the panel beside the board, captioned by what the game just said.
+       Portrait leaves it transparent too: the facts go back above the table
+       and the tools below it, in the same places as before. -->
+  <div class="side">
+    <!-- What just happened, in words, for anyone who is not watching the board.
+         Empty until there is something to say: a live region that ships with text
+         in it announces that text on load, which is noise. -->
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <!-- The three facts about this game. A clock that announced every second
+         would be unbearable with a screen reader, so these are plain text and
+         #status is the one live region. The two facts that belong to the board
+         — the runs completed and the deals left in the stock — are drawn on the
+         board itself, beside the things they are about. -->
+    <div class="facts">
+      <span class="fact"><span class="fact-label">Time</span> <strong id="clock">0:00</strong></span>
+      <span class="fact"><span class="fact-label">Moves</span> <strong id="moves">0</strong></span>
+      <span class="fact" id="score-fact"><span class="fact-label">Score</span> <strong id="score">500</strong></span>
+    </div>
+
+    <div class="tools">
+      <button id="undo" type="button">Undo</button>
+      <button id="hint" type="button">Hint</button>
+      <button id="action" type="button">Deal</button>
+      <input id="menu" type="checkbox" class="menu-toggle visually-hidden" aria-controls="menu-panel">
+      <label for="menu" class="menu-button"><span>Menu</span></label>
+    </div>
   </div>
 </div>
 
 <p id="help" class="visually-hidden">Tap a card to pick up its run, then tap where it should go. Drag works too. Arrow keys move around the board, Enter picks up or drops, A deals from the stock, U undoes and H hints.</p>
-
-<div class="tools">
-  <button id="undo" type="button">Undo</button>
-  <button id="hint" type="button">Hint</button>
-  <button id="action" type="button">Deal</button>
-  <input id="menu" type="checkbox" class="menu-toggle visually-hidden" aria-controls="menu-panel">
-  <label for="menu" class="menu-button"><span>Menu</span></label>
-</div>
-
-<!-- What just happened, in words, for anyone who is not watching the board.
-     Empty until there is something to say: a live region that ships with text
-     in it announces that text on load, which is noise. -->
-<p id="status" role="status" aria-live="polite"></p>
 
 <!-- The sheet holds everything that is not part of playing: the difficulty and
      scoring of the *next* deal, and the two buttons that throw the current one
